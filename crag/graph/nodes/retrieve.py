@@ -6,5 +6,5 @@ def retrieve(state: GraphState) -> Dict[str, Any]:
     """Retrieve relevant documents based on the current question in the graph state."""
     print("----RETRIEVE NODE EXECUTED----")
     question = state["question"]
-    documents = retriever.get_relevant_documents(question)
+    documents = retriever.invoke(question)
     return {"documents": documents, "question": question}

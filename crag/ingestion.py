@@ -32,4 +32,11 @@ vector_store = QdrantVectorStore.from_documents(
     url="http://localhost:6333"
 )
 
-retriever = vector_store.as_retriever(search_kwargs={"k": 5})
+vector_search = QdrantVectorStore.from_existing_collection(
+    collection_name="rag-qdrant-google-genai",
+    embedding=embeddings,
+    url="http://localhost:6333"
+)
+
+
+retriever = vector_search.as_retriever(search_kwargs={"k": 5})

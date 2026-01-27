@@ -13,7 +13,7 @@ llm = ChatGoogleGenerativeAI(
 )
 class GradeDocuments(BaseModel):
     """Binary relevance score"""
-    binary_score: bool = Field(
+    binary_score: str = Field(
         description="True if document is relevant, False otherwise"
     )
 
